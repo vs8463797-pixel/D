@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freelancer Publication | Since 1987</title>
+    <style>
+        /* Google Fonts & Reset */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Color Theme: Blue, Red, Yellow, White */
+        :root {
+            --bg-white: #ffffff;
+            --bg-light: #f8f9fa;
+            --text-dark: #222222;
+            --text-grey: #555555;
+            
+            --brand-blue: #1DA1F2;      /* Logo Blue */
+            --deep-blue: #0A3D62;       /* Corporate Blue for Headings */
+            --action-red: #E63946;      /* Red for Buttons */
+            --accent-yellow: #FFC300;   /* Yellow for Highlights */
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-white);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--accent-yellow);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+        
+        .logo span {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--deep-blue);
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--action-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(29, 161, 242, 0.85)), url('https://source.unsplash.com/1600x900/?books,library') no-repeat center center/cover;
+            color: var(--bg-white);
+            border-bottom: 5px solid var(--action-red);
+        }
+        
+        .hero h1 {
+            font-size: 50px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 22px;
+            color: var(--accent-yellow);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .btn-apply {
+            background-color: var(--action-red);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            display: inline-block;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn-apply:hover {
+            background-color: #d62828;
+        }
+
+        /* Common Section Styling */
+        section {
+            padding: 80px 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--deep-blue);
+            font-size: 36px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .section-title span {
+            border-bottom: 3px solid var(--accent-yellow);
+            padding-bottom: 5px;
+        }
+
+        /* Grid Layouts */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background-color: var(--bg-white);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 5px solid var(--accent-yellow);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-top: 5px solid var(--action-red);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--brand-blue);
+        }
+
+        .card p {
+            color: var(--text-grey);
+        }
+
+        /* Career Form */
+        .career-section {
+            background-color: var(--bg-light);
+            border-top: 1px solid #eaeaea;
+        }
+
+        .career-form {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--brand-blue);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--deep-blue);
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background-color: #fcfcfc;
+            border: 1px solid #ccc;
+            color: var(--text-dark);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 5px rgba(29, 161, 242, 0.3);
+        }
+
+        .readonly-field {
+            background-color: #f0f0f0 !important;
+            color: var(--action-red) !important;
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            background-color: var(--action-red);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            width: 100%;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #d62828;
+        }
+
+        /* Success Pop-up Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        .modal-content {
+            background-color: var(--bg-white);
+            margin: 15% auto;
+            padding: 40px 20px;
+            border: 3px solid #4CAF50; 
+            width: 350px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .modal-content h2 {
+            color: #4CAF50;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background-color: var(--deep-blue);
+            color: var(--bg-white);
+            border-top: 5px solid var(--accent-yellow);
+        }
+
+        /* Mobile-Friendly Adjustments */
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            nav a {
+                margin: 5px 10px;
+                display: inline-block;
+            }
+            .hero h1 {
+                font-size: 35px;
+            }
+            section {
+                padding: 40px 20px;
+            }
+            .whatsapp-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="1000139855.jpg" alt="Freelancer Publication Logo">
+            <span>Freelancer Publication</span>
+        </div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#career" style="color: var(--action-red);">Apply Job</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>From Blank Pages to Published Books</h1>
+        <p>Aapke shabd, hamari zimmedari – Professional Writing & Publishing</p>
+        <a href="#career" class="btn-apply">Apply Now for Project</a>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title"><span>About Us (Since 1987)</span></h2>
+        <div style="max-width: 900px; margin: auto; text-align: center; color: var(--text-grey); font-size: 18px;">
+            <p style="margin-bottom: 20px;">Freelancer Publication pichle 3 dashkon se publishing industry mein ek vishwasniya naam hai. 1987 se lekar aaj tak, humne hazaron lekhakon ke sapno ko saakar kiya hai.</p>
+            <p><strong>Our Vision:</strong> Hum un vishayon aur kahaniyon par kitabein likhna aur chhapna chahte hain jo logon ke interests se judi hon. Hamare main products <strong>Books aur Novels</strong> hain.</p>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: var(--bg-light);">
+        <h2 class="section-title"><span>Our Services</span></h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Ghostwriting</h3>
+                <p>Aapka idea, hamare shabd. Humare expert writers aapke vision ko ek shandaar kitab ka roop dete hain, credit 100% aapka.</p>
+            </div>
+            <div class="card">
+                <h3>Editing & Proofreading</h3>
+                <p>Ek achhi kitab ko behtar banane ke liye grammar, sentence structure aur flow ko refine karna.</p>
+            </div>
+            <div class="card">
+                <h3>Book Cover Design</h3>
+                <p>Creative designers dwara modern aur eye-catching covers jo readers ko pehli nazar mein attract karein.</p>
+            </div>
+            <div class="card">
+                <h3>Printing & Publishing</h3>
+                <p>High-quality paper aur premium binding ke sath ISBN registration se lekar final print tak poori zimmedari.</p>
+            </div>
+            <div class="card">
+                <h3>Marketing & Distribution</h3>
+                <p>Amazon, Flipkart aur pramukh bookstores par aapki book distribute karna aur sales badhana.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="section-title"><span>Client Reviews</span></h2>
+        <div class="grid-container">
+            <div class="card">
+                <p style="font-style: italic;">"Freelancer Publication ne mere book idea ko ek shandaar novel mein badal diya. Unki ghostwriting aur editing team bahut professional hai."</p>
+                <h4 style="color: var(--action-red); margin-top: 15px;">- Priya S. (⭐⭐⭐⭐⭐)</h4>
+            </div>
+            <div class="card">
+                <p style="font-style: italic;">"Mera sapna tha apni book publish karna. Inhone likhne se lekar cover design aur publishing tak har step par meri madad ki. Best publication house!"</p>
+                <h4 style="color: var(--action-red); margin-top: 15px;">- Anjali D. (⭐⭐⭐⭐⭐)</h4>
+            </div>
+            <div class="card">
+                <p style="font-style: italic;">"Printing quality aur book marketing mein inka koi muqabla nahi. Meri novel bahut jaldi Amazon par live ho gayi. Highly recommended!"</p>
+                <h4 style="color: var(--action-red); margin-top: 15px;">- Kavita V. (⭐⭐⭐⭐⭐)</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="career" class="career-section">
+        <h2 class="section-title" style="margin-bottom: 10px;"><span>Career Opportunities</span></h2>
+        <p style="text-align: center; color: var(--text-grey); margin-bottom: 40px; font-size: 18px;">Exclusive Part-Time Projects For Women</p>
+        
+        <div class="career-form">
+            <form id="jobForm" action="https://formspree.io/f/xzepoqgw" method="POST">
+                <div class="form-row">
+                    <div class="form-group"><label>Full Name *</label><input type="text" name="Full Name" required placeholder="Enter your name"></div>
+                    <div class="form-group"><label>Father's / Husband's Name *</label><input type="text" name="Father or Husband Name" required placeholder="Enter name"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>WhatsApp Mobile Number *</label><input type="tel" name="WhatsApp Number" pattern="[0-9]{10}" required placeholder="10-digit mobile number"></div>
+                    <div class="form-group"><label>Select Project (Choose 1) *</label>
+                        <select name="Selected Project" required>
+                            <option value="">-- Select a Project --</option>
+                            <option value="Project 1: Short Story Writing">Project 1: Short Story Writing</option>
+                            <option value="Project 2: Novel Proofreading">Project 2: Novel Proofreading</option>
+                            <option value="Project 3: Content Editing">Project 3: Content Editing</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Job Type</label><input type="text" name="Job Type" value="Part-Time" readonly class="readonly-field"></div>
+                    <div class="form-group"><label>Job Time</label><input type="text" name="Job Time" value="Flexible Hours" readonly class="readonly-field"></div>
+                </div>
+                <hr style="border: 1px solid #ddd; margin: 30px 0;">
+                <h3 style="color: var(--brand-blue); margin-bottom: 20px;">Delivery / Address Details</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>State *</label><input type="text" name="State" required placeholder="Your State"></div>
+                    <div class="form-group"><label>District *</label><input type="text" name="District" required placeholder="Your District"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Pin Code *</label><input type="text" name="Pin Code" pattern="[0-9]{6}" required placeholder="6-digit Pin Code"></div>
+                    <div class="form-group"><label>Nearby Landmark *</label><input type="text" name="Nearby Landmark" required placeholder="Famous place near you"></div>
+                </div>
+                <button type="submit" id="submitBtn" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Modal Pop-up -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>&#10004;</h2>
+            <h3 style="color: var(--deep-blue); margin-bottom: 10px;">Application Submitted Done</h3>
+            <p style="color: var(--text-grey); font-size: 14px;">We will contact you on WhatsApp shortly.</p>
+            <button class="close-btn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button with the Correct Number -->
+    <a href="https://wa.me/917375021183" class="whatsapp-btn" target="_blank">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20.52 3.449A11.892 11.892 0 0012.039 0C5.467 0 .114 5.353.111 11.927c-.001 2.096.544 4.143 1.581 5.945L0 24l6.335-1.652c1.737.957 3.714 1.462 5.698 1.463h.004c6.57 0 11.924-5.354 11.927-11.929a11.884 11.884 0 00-3.444-8.433zM12.04 21.802h-.003a9.92 9.92 0 01-5.059-1.378l-.363-.214-3.76.985.998-3.666-.235-.374a9.887 9.887 0 01-1.512-5.23c.002-5.463 4.446-9.907 9.914-9.907a9.873 9.873 0 017.009 2.912 9.866 9.866 0 012.908 7.013c-.003 5.466-4.449 9.913-9.915 9.914zM17.474 14.36c-.298-.15-1.765-.87-2.037-.97-.272-.1-.47-.15-.668.15-.198.298-.767.97-.94 1.168-.173.199-.346.224-.644.075-.298-.15-1.26-.464-2.4-1.485-.886-.793-1.484-1.773-1.658-2.072-.173-.298-.018-.46.13-.609.134-.134.298-.348.447-.521.15-.174.198-.298.298-.498.1-.198.05-.373-.025-.522-.075-.149-.668-1.611-.915-2.205-.24-.58-.484-.502-.668-.511l-.57-.008c-.198 0-.52.074-.793.373-.272.298-1.04 1.018-1.04 2.482 0 1.464 1.065 2.879 1.213 3.078.149.199 2.096 3.2 5.077 4.487.71.307 1.264.49 1.695.627.713.226 1.362.194 1.874.118.574-.085 1.765-.722 2.013-1.42.248-.697.248-1.294.173-1.42-.074-.125-.272-.199-.57-.348z"/>
+        </svg>
+        WhatsApp Us
+    </a>
+
+    <footer>
+        <h3 style="margin-bottom: 10px;">Writing your vision, publishing your success.</h3>
+        <p style="color: var(--accent-yellow); font-weight: 600; margin-bottom: 20px;">Aapke shabd, hamari zimmedari</p>
+        <p style="font-size: 14px; opacity: 0.8;">&copy; 2026 Freelancer Publication (Since 1987). All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('jobForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Submitting...";
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    document.getElementById('successModal').style.display = "block";
+                    form.reset();
+                } else {
+                    alert("Submission failed. Please try again.");
+                }
+            } catch (error) {
+                alert("Error connecting to server. Please try again.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Submit Application";
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = "none"; 
+        }
+    </script>
+</body>
+</html>
